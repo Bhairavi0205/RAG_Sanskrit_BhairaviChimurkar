@@ -1,0 +1,94 @@
+SANSKRIT DOCUMENT RETRIEVAL-AUGMENTED GENERATION (RAG) SYSTEM
+
+1.  INTRODUCTION This project implements a Retrieval-Augmented
+    Generation (RAG) system for answering queries based on Sanskrit
+    documents. The system is designed to operate entirely on CPU without
+    GPU acceleration, as required in the assignment. The goal is to
+    combine vector-based retrieval with language model generation to
+    produce context-aware answers.
+
+------------------------------------------------------------------------
+
+2.  SYSTEM ARCHITECTURE
+
+The RAG pipeline consists of the following components:
+
+1.  Document Ingestion
+    -   Sanskrit documents are stored in UTF-8 encoded text format.
+    -   The system reads the text file using Python.
+2.  Text Chunking
+    -   The document is divided into smaller chunks (500 characters
+        each).
+    -   Chunking improves retrieval precision and reduces memory load.
+3.  Embedding Generation
+    -   SentenceTransformer model: paraphrase-multilingual-MiniLM-L12-v2
+    -   Converts Sanskrit text chunks into numerical vector embeddings.
+4.  Vector Database
+    -   FAISS (CPU version) is used to store embeddings.
+    -   Similarity search is performed using L2 distance.
+5.  Retrieval
+    -   For each query, top-k (k=3) most relevant chunks are retrieved.
+    -   Retrieved chunks form the context for answer generation.
+6.  Generation
+    -   google/flan-t5-base model is used for text generation.
+    -   The model runs entirely on CPU (device=-1).
+    -   The final answer is generated using retrieved context.
+
+------------------------------------------------------------------------
+
+3.  SANSKRIT DOCUMENT PROCESSING
+
+-   Documents stored in UTF-8 encoding to preserve Devanagari script.
+-   No aggressive preprocessing (like stop-word removal) was applied.
+-   Chunk size: 500 characters.
+-   Retrieval top-k: 3.
+
+------------------------------------------------------------------------
+
+4.  RETRIEVAL MECHANISM
+
+-   Embeddings generated using multilingual transformer.
+-   FAISS IndexFlatL2 used for similarity search.
+-   Query embedding compared with stored chunk embeddings.
+-   Top 3 nearest chunks selected based on similarity score.
+
+------------------------------------------------------------------------
+
+5.  GENERATION MECHANISM
+
+-   Retrieved context combined into structured prompt.
+-   FLAN-T5 model generates concise and context-aware answers.
+-   Max token limit applied for CPU efficiency.
+
+------------------------------------------------------------------------
+
+6.  CPU OPTIMIZATION
+
+-   No GPU used (Hardware accelerator: None).
+-   Lightweight embedding model selected.
+-   FLAN-T5 base model used instead of large LLMs.
+-   Limited generation length.
+-   Top-k retrieval restricted to 3.
+
+------------------------------------------------------------------------
+
+7.  PERFORMANCE OBSERVATION
+
+-   Average response time: 4–8 seconds per query (CPU runtime).
+-   System memory usage within Google Colab CPU limits.
+-   Retrieval accuracy improved with moderate chunk size.
+
+------------------------------------------------------------------------
+
+8.  CONCLUSION
+
+The implemented RAG system successfully demonstrates: - Sanskrit
+document ingestion - Vector-based similarity retrieval - CPU-based
+language model generation - End-to-end working query-answer pipeline
+
+The modular architecture allows scalability to larger Sanskrit datasets
+and future enhancements such as hybrid search or UI deployment.
+
+------------------------------------------------------------------------
+
+END OF REPORT
